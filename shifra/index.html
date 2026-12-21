@@ -1,1 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لغة البرمجة شفرة (.shf) | Shifra Programming Language</title>
+<meta name="description" content="التوثيق الرسمي والدليل المرجعي للغة البرمجة شفرة (Shifra) ثنائية اللغة (عربي / إنجليزي) من تطوير عبد الهادي محمد الأسعد.">
+<style>
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #12161e;
+    color: #f1f5f9;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .container {
+    max-width: 850px;
+    margin: 30px auto;
+    background: #1d222b;
+    padding: 36px 28px;
+    border-radius: 16px;
+    border: 1px solid #deb45c55;
+  }
+  h1, h2, h3 { color: #deb45c; }
+  h1 { text-align: center; font-size: 30px; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: #cbd5e1; font-size: 16px; margin-top: 0; }
+  .badge {
+    display: inline-block;
+    background: #deb45c22;
+    color: #deb45c;
+    border: 1px solid #deb45c66;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .center { text-align: center; margin-bottom: 24px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 28px;
+    font-size: 14.5px;
+  }
+  th, td {
+    border: 1px solid #ffffff1a;
+    padding: 11px 14px;
+    text-align: right;
+  }
+  th { background: #12161e; color: #deb45c; }
+  pre {
+    background: #12161e;
+    border: 1px solid #ffffff1a;
+    border-right: 4px solid #deb45c;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.6;
+  }
+  code {
+    background: #12161e;
+    color: #deb45c;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+  }
+  .nav-links {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff1a;
+    text-align: center;
+    font-size: 14.5px;
+  }
+  .nav-links a { color: #deb45c; text-decoration: none; margin: 0 10px; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>لغة البرمجة شفرة (Shifra)</h1>
+    <p class="subtitle">لغة برمجة حديثة ثنائية اللغة (عربي / إنجليزي) — الامتداد الرسمي <code>.shf</code></p>
+    <div class="center">
+      <span class="badge">الإصدار المستقر v6.0</span>
+      <span class="badge">تطوير: عبد الهادي محمد الأسعد</span>
+    </div>
 
+    <h2>1. نظرة عامة وطريقة التشغيل</h2>
+    <p>
+      <strong>شفرة (Shifra)</strong> هي لغة برمجة عالية المستوى تدعم كتابة الأوامر باللغتين <strong>العربية والإنجليزية</strong> معاً في نفس الملف، وتأتي مزودة بمكتبات قياسية مدمجة للرياضيات، معالجة النصوص، الملفات، التشفير الأمني، والاتصال بالشبكة وقواعد البيانات السحابية.
+    </p>
+    <pre>// لتشغيل أي ملف مكتوب بلغة شفرة عبر موجه الأوامر:
+shifra.exe program.shf</pre>
+
+    <h2>2. الكلمات المفتاحية الأساسية (Keywords)</h2>
+    <table>
+      <tr>
+        <th>الوظيفة البرمجية</th>
+        <th>الأمر بالعربية</th>
+        <th>الأمر بالإنجليزية</th>
+        <th>مثال سريع</th>
+      </tr>
+      <tr>
+        <td>تعريف متغير</td>
+        <td><code>متغير</code></td>
+        <td><code>var</code></td>
+        <td><code>متغير العمر = 19</code></td>
+      </tr>
+      <tr>
+        <td>طباعة المخرجات</td>
+        <td><code>اطبع</code></td>
+        <td><code>print</code></td>
+        <td><code>اطبع "مرحباً بالعالم"</code></td>
+      </tr>
+      <tr>
+        <td>الجملة الشرطية</td>
+        <td><code>اذا</code> / <code>والا</code></td>
+        <td><code>if</code> / <code>else</code></td>
+        <td><code>اذا (س > 5) { ... }</code></td>
+      </tr>
+      <tr>
+        <td>حلقة التكرار</td>
+        <td><code>طالما</code></td>
+        <td><code>while</code></td>
+        <td><code>طالما (عداد < 10) { ... }</code></td>
+      </tr>
+      <tr>
+        <td>تعريف دالة وإرجاع قيمة</td>
+        <td><code>دالة</code> / <code>ارجع</code></td>
+        <td><code>func</code> / <code>return</code></td>
+        <td><code>دالة اجمع(أ، ب) { ارجع أ + ب }</code></td>
+      </tr>
+      <tr>
+        <td>البرمجة الكائنية (OOP)</td>
+        <td><code>صنف</code> / <code>بناء</code> / <code>هذا</code></td>
+        <td><code>class</code> / <code>init</code> / <code>this</code></td>
+        <td><code>صنف بطل { دالة بناء() { ... } }</code></td>
+      </tr>
+      <tr>
+        <td>استيراد مكتبة خارجية</td>
+        <td><code>استورد</code></td>
+        <td><code>import</code></td>
+        <td><code>استورد "firebase.shf"</code></td>
+      </tr>
+      <tr>
+        <td>القيم المنطقية</td>
+        <td><code>صحيح</code> / <code>خطأ</code></td>
+        <td><code>true</code> / <code>false</code></td>
+        <td><code>متغير نشط = صحيح</code></td>
+      </tr>
+    </table>
+
+    <h2>3. المكتبات القياسية المدمجة (Built-in Libraries)</h2>
+    <table>
+      <tr>
+        <th>المكتبة</th>
+        <th>الدوال المتوفرة (عربي / إنجليزي)</th>
+        <th>الوظيفة</th>
+      </tr>
+      <tr>
+        <td>الأساسيات والإدخال</td>
+        <td><code>اقرأ()</code> / <code>input()</code> • <code>طول()</code> / <code>len()</code> • <code>رقم()</code> / <code>num()</code> • <code>عشوائي()</code> / <code>random()</code></td>
+        <td>قراءة مدخلات المستخدم، حساب الطول، تحويل الأنواع، وتوليد أرقام عشوائية.</td>
+      </tr>
+      <tr>
+        <td>الرياضيات (Math)</td>
+        <td><code>جذر()</code> / <code>sqrt()</code> • <code>أس()</code> / <code>pow()</code> • <code>تقريب()</code> / <code>round()</code> • <code>مطلق()</code> / <code>abs()</code></td>
+        <td>العمليات الحسابية والهندسية المتقدمة.</td>
+      </tr>
+      <tr>
+        <td>المصفوفات والقواميس</td>
+        <td><code>أضف()</code> / <code>push()</code> • <code>احذف()</code> / <code>pop()</code> • <code>يحتوي()</code> / <code>contains()</code> • <code>قاموس()</code> / <code>map()</code></td>
+        <td>إدارة القوائم الديناميكية وهياكل البيانات المفتاحية.</td>
+      </tr>
+      <tr>
+        <td>معالجة النصوص</td>
+        <td><code>قسم()</code> / <code>split()</code> • <code>استبدل()</code> / <code>replace()</code> • <code>قص_فراغات()</code> / <code>trim()</code></td>
+        <td>تقسيم النصوص وتنسيقها والبحث بداخلها.</td>
+      </tr>
+      <tr>
+        <td>التشفير الأمني</td>
+        <td><code>بصمة_امنية()</code> / <code>sha256()</code> • <code>شفر_نص()</code> / <code>base64Encode()</code> • <code>فك_تشفير()</code> / <code>base64Decode()</code></td>
+        <td>توليد بصمات التشفير SHA-256 وترميز النصوص.</td>
+      </tr>
+      <tr>
+        <td>الشبكة والسحابة</td>
+        <td><code>جلب_رابط()</code> / <code>httpGet()</code> • <code>ارسل_بيانات()</code> / <code>httpPost()</code> • <code>فك_جيسون()</code> / <code>jsonDecode()</code></td>
+        <td>الاتصال بواجهات API وسيرفرات Firebase و Supabase.</td>
+      </tr>
+      <tr>
+        <td>الملفات والنظام</td>
+        <td><code>اكتب_ملف()</code> / <code>writeFile()</code> • <code>اقرأ_ملف()</code> / <code>readFile()</code> • <code>الوقت()</code> / <code>now()</code> • <code>انتظر()</code> / <code>sleep()</code></td>
+        <td>حفظ الملفات المحلية وإدارة الوقت.</td>
+      </tr>
+    </table>
+
+    <h2>4. مثال تطبيقي متكامل بلغة شفرة</h2>
+    <pre>// تعريف صنف بطل مع دالة بناء وتشفير البصمة الأمنية
+صنف بطل {
+  دالة بناء(الاسم، النقاط) {
+    هذا.الاسم = الاسم
+    هذا.النقاط = النقاط
+  }
+
+  دالة فوز() {
+    هذا.النقاط = هذا.النقاط + 3
+    اطبع هذا.الاسم + " فاز! الرصيد الجديد: " + هذا.النقاط
+  }
+}
+
+متغير لاعب = بطل("عبد الهادي"، 10)
+لاعب.فوز()
+
+متغير بصمة = بصمة_امنية(لاعب.الاسم)
+اطبع "التحقق الأمني (SHA-256): " + بصمة</pre>
+
+    <div class="nav-links">
+      <a href="/">الصفحة الرئيسية للمطور</a> |
+      <a href="/rise-of-the-champions/">لعبة صعود الأبطال</a> |
+      <a href="/privacy-policy/">سياسة الخصوصية</a>
+    </div>
+  </div>
+</body>
+</html>
