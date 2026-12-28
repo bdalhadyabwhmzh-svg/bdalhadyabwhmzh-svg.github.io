@@ -6,6 +6,9 @@
 <title>لغة البرمجة شفرة (.shf) | Shifra Programming Language</title>
 <meta name="description" content="التوثيق الرسمي والدليل المرجعي للغة البرمجة شفرة (Shifra) ثنائية اللغة (عربي / إنجليزي) من تطوير عبد الهادي محمد الأسعد.">
 <style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
   body {
     font-family: system-ui, -apple-system, sans-serif;
     background: #12161e;
@@ -13,18 +16,30 @@
     margin: 0;
     padding: 20px;
     line-height: 1.75;
+    overflow-x: hidden;
   }
   .container {
     max-width: 850px;
+    width: 100%;
     margin: 30px auto;
     background: #1d222b;
     padding: 36px 28px;
     border-radius: 16px;
     border: 1px solid #deb45c55;
+    overflow: hidden;
   }
-  h1, h2, h3 { color: #deb45c; }
+  h1, h2, h3 {
+    color: #deb45c;
+    overflow-wrap: anywhere;
+  }
   h1 { text-align: center; font-size: 30px; margin-bottom: 6px; }
-  .subtitle { text-align: center; color: #cbd5e1; font-size: 16px; margin-top: 0; }
+  .subtitle {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 16px;
+    margin-top: 0;
+    overflow-wrap: anywhere;
+  }
   .badge {
     display: inline-block;
     background: #deb45c22;
@@ -34,31 +49,53 @@
     border-radius: 20px;
     font-size: 13px;
     font-weight: bold;
+    margin: 3px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   .center { text-align: center; margin-bottom: 24px; }
+  p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 28px;
+    border-radius: 8px;
+  }
   table {
     width: 100%;
+    min-width: 560px;
+    table-layout: fixed;
     border-collapse: collapse;
-    margin: 18px 0 28px;
+    margin: 0;
     font-size: 14.5px;
   }
   th, td {
     border: 1px solid #ffffff1a;
     padding: 11px 14px;
     text-align: right;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
   }
   th { background: #12161e; color: #deb45c; }
   pre {
     background: #12161e;
     border: 1px solid #ffffff1a;
     border-right: 4px solid #deb45c;
-    padding: 16px;
+    padding: 16px 20px;
     border-radius: 8px;
     overflow-x: auto;
+    max-width: 100%;
     font-family: Consolas, monospace;
     font-size: 14px;
     color: #e2e8f0;
     line-height: 1.6;
+    margin: 14px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
   code {
     background: #12161e;
@@ -66,6 +103,12 @@
     padding: 2px 6px;
     border-radius: 4px;
     font-family: Consolas, monospace;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  pre code {
+    background: transparent;
+    padding: 0;
   }
   .nav-links {
     margin-top: 32px;
@@ -73,8 +116,19 @@
     border-top: 1px solid #ffffff1a;
     text-align: center;
     font-size: 14.5px;
+    overflow-wrap: anywhere;
   }
-  .nav-links a { color: #deb45c; text-decoration: none; margin: 0 10px; }
+  .nav-links a {
+    color: #deb45c;
+    text-decoration: none;
+    margin: 4px 10px;
+    display: inline-block;
+  }
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    .container { padding: 24px 16px; margin: 12px auto; }
+    h1 { font-size: 24px; }
+  }
 </style>
 </head>
 <body>
@@ -94,106 +148,110 @@
 shifra.exe program.shf</pre>
 
     <h2>2. الكلمات المفتاحية الأساسية (Keywords)</h2>
-    <table>
-      <tr>
-        <th>الوظيفة البرمجية</th>
-        <th>الأمر بالعربية</th>
-        <th>الأمر بالإنجليزية</th>
-        <th>مثال سريع</th>
-      </tr>
-      <tr>
-        <td>تعريف متغير</td>
-        <td><code>متغير</code></td>
-        <td><code>var</code></td>
-        <td><code>متغير العمر = 19</code></td>
-      </tr>
-      <tr>
-        <td>طباعة المخرجات</td>
-        <td><code>اطبع</code></td>
-        <td><code>print</code></td>
-        <td><code>اطبع "مرحباً بالعالم"</code></td>
-      </tr>
-      <tr>
-        <td>الجملة الشرطية</td>
-        <td><code>اذا</code> / <code>والا</code></td>
-        <td><code>if</code> / <code>else</code></td>
-        <td><code>اذا (س > 5) { ... }</code></td>
-      </tr>
-      <tr>
-        <td>حلقة التكرار</td>
-        <td><code>طالما</code></td>
-        <td><code>while</code></td>
-        <td><code>طالما (عداد < 10) { ... }</code></td>
-      </tr>
-      <tr>
-        <td>تعريف دالة وإرجاع قيمة</td>
-        <td><code>دالة</code> / <code>ارجع</code></td>
-        <td><code>func</code> / <code>return</code></td>
-        <td><code>دالة اجمع(أ، ب) { ارجع أ + ب }</code></td>
-      </tr>
-      <tr>
-        <td>البرمجة الكائنية (OOP)</td>
-        <td><code>صنف</code> / <code>بناء</code> / <code>هذا</code></td>
-        <td><code>class</code> / <code>init</code> / <code>this</code></td>
-        <td><code>صنف بطل { دالة بناء() { ... } }</code></td>
-      </tr>
-      <tr>
-        <td>استيراد مكتبة خارجية</td>
-        <td><code>استورد</code></td>
-        <td><code>import</code></td>
-        <td><code>استورد "firebase.shf"</code></td>
-      </tr>
-      <tr>
-        <td>القيم المنطقية</td>
-        <td><code>صحيح</code> / <code>خطأ</code></td>
-        <td><code>true</code> / <code>false</code></td>
-        <td><code>متغير نشط = صحيح</code></td>
-      </tr>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>الوظيفة البرمجية</th>
+          <th>الأمر بالعربية</th>
+          <th>الأمر بالإنجليزية</th>
+          <th>مثال سريع</th>
+        </tr>
+        <tr>
+          <td>تعريف متغير</td>
+          <td><code>متغير</code></td>
+          <td><code>var</code></td>
+          <td><code>متغير العمر = 19</code></td>
+        </tr>
+        <tr>
+          <td>طباعة المخرجات</td>
+          <td><code>اطبع</code></td>
+          <td><code>print</code></td>
+          <td><code>اطبع "مرحباً بالعالم"</code></td>
+        </tr>
+        <tr>
+          <td>الجملة الشرطية</td>
+          <td><code>اذا</code> / <code>والا</code></td>
+          <td><code>if</code> / <code>else</code></td>
+          <td><code>اذا (س &gt; 5) { ... }</code></td>
+        </tr>
+        <tr>
+          <td>حلقة التكرار</td>
+          <td><code>طالما</code></td>
+          <td><code>while</code></td>
+          <td><code>طالما (عداد &lt; 10) { ... }</code></td>
+        </tr>
+        <tr>
+          <td>تعريف دالة وإرجاع قيمة</td>
+          <td><code>دالة</code> / <code>ارجع</code></td>
+          <td><code>func</code> / <code>return</code></td>
+          <td><code>دالة اجمع(أ، ب) { ارجع أ + ب }</code></td>
+        </tr>
+        <tr>
+          <td>البرمجة الكائنية (OOP)</td>
+          <td><code>صنف</code> / <code>بناء</code> / <code>هذا</code></td>
+          <td><code>class</code> / <code>init</code> / <code>this</code></td>
+          <td><code>صنف بطل { دالة بناء() { ... } }</code></td>
+        </tr>
+        <tr>
+          <td>استيراد مكتبة خارجية</td>
+          <td><code>استورد</code></td>
+          <td><code>import</code></td>
+          <td><code>استورد "firebase.shf"</code></td>
+        </tr>
+        <tr>
+          <td>القيم المنطقية</td>
+          <td><code>صحيح</code> / <code>خطأ</code></td>
+          <td><code>true</code> / <code>false</code></td>
+          <td><code>متغير نشط = صحيح</code></td>
+        </tr>
+      </table>
+    </div>
 
     <h2>3. المكتبات القياسية المدمجة (Built-in Libraries)</h2>
-    <table>
-      <tr>
-        <th>المكتبة</th>
-        <th>الدوال المتوفرة (عربي / إنجليزي)</th>
-        <th>الوظيفة</th>
-      </tr>
-      <tr>
-        <td>الأساسيات والإدخال</td>
-        <td><code>اقرأ()</code> / <code>input()</code> • <code>طول()</code> / <code>len()</code> • <code>رقم()</code> / <code>num()</code> • <code>عشوائي()</code> / <code>random()</code></td>
-        <td>قراءة مدخلات المستخدم، حساب الطول، تحويل الأنواع، وتوليد أرقام عشوائية.</td>
-      </tr>
-      <tr>
-        <td>الرياضيات (Math)</td>
-        <td><code>جذر()</code> / <code>sqrt()</code> • <code>أس()</code> / <code>pow()</code> • <code>تقريب()</code> / <code>round()</code> • <code>مطلق()</code> / <code>abs()</code></td>
-        <td>العمليات الحسابية والهندسية المتقدمة.</td>
-      </tr>
-      <tr>
-        <td>المصفوفات والقواميس</td>
-        <td><code>أضف()</code> / <code>push()</code> • <code>احذف()</code> / <code>pop()</code> • <code>يحتوي()</code> / <code>contains()</code> • <code>قاموس()</code> / <code>map()</code></td>
-        <td>إدارة القوائم الديناميكية وهياكل البيانات المفتاحية.</td>
-      </tr>
-      <tr>
-        <td>معالجة النصوص</td>
-        <td><code>قسم()</code> / <code>split()</code> • <code>استبدل()</code> / <code>replace()</code> • <code>قص_فراغات()</code> / <code>trim()</code></td>
-        <td>تقسيم النصوص وتنسيقها والبحث بداخلها.</td>
-      </tr>
-      <tr>
-        <td>التشفير الأمني</td>
-        <td><code>بصمة_امنية()</code> / <code>sha256()</code> • <code>شفر_نص()</code> / <code>base64Encode()</code> • <code>فك_تشفير()</code> / <code>base64Decode()</code></td>
-        <td>توليد بصمات التشفير SHA-256 وترميز النصوص.</td>
-      </tr>
-      <tr>
-        <td>الشبكة والسحابة</td>
-        <td><code>جلب_رابط()</code> / <code>httpGet()</code> • <code>ارسل_بيانات()</code> / <code>httpPost()</code> • <code>فك_جيسون()</code> / <code>jsonDecode()</code></td>
-        <td>الاتصال بواجهات API وسيرفرات Firebase و Supabase.</td>
-      </tr>
-      <tr>
-        <td>الملفات والنظام</td>
-        <td><code>اكتب_ملف()</code> / <code>writeFile()</code> • <code>اقرأ_ملف()</code> / <code>readFile()</code> • <code>الوقت()</code> / <code>now()</code> • <code>انتظر()</code> / <code>sleep()</code></td>
-        <td>حفظ الملفات المحلية وإدارة الوقت.</td>
-      </tr>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>المكتبة</th>
+          <th>الدوال المتوفرة (عربي / إنجليزي)</th>
+          <th>الوظيفة</th>
+        </tr>
+        <tr>
+          <td>الأساسيات والإدخال</td>
+          <td><code>اقرأ()</code> / <code>input()</code> • <code>طول()</code> / <code>len()</code> • <code>رقم()</code> / <code>num()</code> • <code>عشوائي()</code> / <code>random()</code></td>
+          <td>قراءة مدخلات المستخدم، حساب الطول، تحويل الأنواع، وتوليد أرقام عشوائية.</td>
+        </tr>
+        <tr>
+          <td>الرياضيات (Math)</td>
+          <td><code>جذر()</code> / <code>sqrt()</code> • <code>أس()</code> / <code>pow()</code> • <code>تقريب()</code> / <code>round()</code> • <code>مطلق()</code> / <code>abs()</code></td>
+          <td>العمليات الحسابية والهندسية المتقدمة.</td>
+        </tr>
+        <tr>
+          <td>المصفوفات والقواميس</td>
+          <td><code>أضف()</code> / <code>push()</code> • <code>احذف()</code> / <code>pop()</code> • <code>يحتوي()</code> / <code>contains()</code> • <code>قاموس()</code> / <code>map()</code></td>
+          <td>إدارة القوائم الديناميكية وهياكل البيانات المفتاحية.</td>
+        </tr>
+        <tr>
+          <td>معالجة النصوص</td>
+          <td><code>قسم()</code> / <code>split()</code> • <code>استبدل()</code> / <code>replace()</code> • <code>قص_فراغات()</code> / <code>trim()</code></td>
+          <td>تقسيم النصوص وتنسيقها والبحث بداخلها.</td>
+        </tr>
+        <tr>
+          <td>التشفير الأمني</td>
+          <td><code>بصمة_امنية()</code> / <code>sha256()</code> • <code>شفر_نص()</code> / <code>base64Encode()</code> • <code>فك_تشفير()</code> / <code>base64Decode()</code></td>
+          <td>توليد بصمات التشفير SHA-256 وترميز النصوص.</td>
+        </tr>
+        <tr>
+          <td>الشبكة والسحابة</td>
+          <td><code>جلب_رابط()</code> / <code>httpGet()</code> • <code>ارسل_بيانات()</code> / <code>httpPost()</code> • <code>فك_جيسون()</code> / <code>jsonDecode()</code></td>
+          <td>الاتصال بواجهات API وسيرفرات Firebase و Supabase.</td>
+        </tr>
+        <tr>
+          <td>الملفات والنظام</td>
+          <td><code>اكتب_ملف()</code> / <code>writeFile()</code> • <code>اقرأ_ملف()</code> / <code>readFile()</code> • <code>الوقت()</code> / <code>now()</code> • <code>انتظر()</code> / <code>sleep()</code></td>
+          <td>حفظ الملفات المحلية وإدارة الوقت.</td>
+        </tr>
+      </table>
+    </div>
 
     <h2>4. مثال تطبيقي متكامل بلغة شفرة</h2>
     <pre>// تعريف صنف بطل مع دالة بناء وتشفير البصمة الأمنية
@@ -217,8 +275,8 @@ shifra.exe program.shf</pre>
 
     <div class="nav-links">
       <a href="/">الصفحة الرئيسية للمطور</a> |
-      <a href="/rise-of-the-champions/">لعبة صعود الأبطال</a> |
-   </div>
+      <a href="/rise-of-the-champions/">لعبة صعود الأبطال</a>
+    </div>
   </div>
 </body>
 </html>
